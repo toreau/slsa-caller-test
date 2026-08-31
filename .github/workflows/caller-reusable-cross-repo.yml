@@ -1,0 +1,20 @@
+# S1 evidence (scratch): caller in a DIFFERENT repo than the reusable builder.
+# Caller repo: toreau/slsa-caller-test. Builder/signer: toreau/slsa-test
+# reusable-attest.yml (pinned to a full commit SHA). Tests that:
+#   - source repository / --repo = THIS repo (the caller)
+#   - signer workflow / --signer-repo = toreau/slsa-test
+name: caller-reusable-cross-repo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  call:
+    uses: toreau/slsa-test/.github/workflows/reusable-attest.yml@ecbedc30e905e25a3cb161631abcdaece60b0d51
+    with:
+      tag: cross-repo
